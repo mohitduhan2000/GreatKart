@@ -36,27 +36,44 @@ GreatKart | Home
 
         <div class="row">
 
-            {% for number in "12345679" %}
+
+            {% for product in products %}
 
             <div class="col-md-3">
 
                 <div class="card card-product-grid">
 
                     <a href="#" class="img-wrap">
-                        <img src="{% static 'images/items/' %}{{ number }}.jpg"
-                            alt="Product {{ number }}">
+
+                        {% if product.image %}
+                            <img src="{{ product.image.url }}"
+                                alt="{{ product.name }}">
+                        {% endif %}
+
                     </a>
 
                     <figcaption class="info-wrap">
-                        <a href="#" class="title">GreatKart Product {{ number }}</a>
-                        <div class="price mt-1">$179.00</div>
+
+                        <a href="#" class="title">
+                            {{ product.name }}
+                        </a>
+
+                        <div class="price mt-1">
+                            ${{ product.price }}
+                        </div>
+
                     </figcaption>
 
                 </div>
 
             </div>
 
+            {% empty %}
+
+            <p>No products available.</p>
+
             {% endfor %}
+
 
         </div>
 
