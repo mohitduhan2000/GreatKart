@@ -43,7 +43,7 @@ GreatKart | Home
 
                 <div class="card card-product-grid">
 
-                    <a href="#" class="img-wrap">
+                    <a href="{% url 'product_detail' product.slug %}" class="img-wrap">
 
                         {% if product.image %}
                             <img src="{{ product.image.url }}"
@@ -54,7 +54,7 @@ GreatKart | Home
 
                     <figcaption class="info-wrap">
 
-                        <a href="#" class="title">
+                        <a href="{% url 'product_detail' product.slug %}" class="title">
                             {{ product.name }}
                         </a>
 
